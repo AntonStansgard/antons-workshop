@@ -45,17 +45,24 @@ Applikationen använder Spring Security för:
 
 Projektet använder MySQL.
 
-## Starta projektet
+## Hur projektet körs
 
-1. Klona projektet
-2. Starta MySQL
+1. Klona projektet från GitHub:
+git clone https://github.com/AntonStansgard/antons-workshop.git
 
-Se till att din databas körs lokalt.
+2. Öppna projektet i valfri IDE (t.ex. IntelliJ)
 
-3.Kör applikationen
+3. Kontrollera att MySQL är igång och att en databas med namnet antonsworkshop finns
 
-4. Öppna i webbläsare
-   http://localhost:8080
+4. Uppdatera application.properties med rätt användarnamn och lösenord till databasen
+
+5. Starta applikationen via:
+mvn spring-boot:run
+
+eller kör AntonsWorkShopApplication.java direkt
+
+6. Öppna webbläsaren:
+http://localhost:8080
 
 ## Funktionella delar
 - Bokningar hanteras via BookingController
