@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="sv"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      layout:decorate="~{layout/layout}">
+
+<head>
+    <title layout:fragment="title" th:text="${equipment.name}">Equipment Details</title>
+</head>
+
+<body>
+
+<div layout:fragment="content">
+
+    <div class="container">
+
+        <!-- ERROR -->
+        <div th:if="${error}" class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
+            <strong>Ett fel uppstod:</strong> <span th:text="${error}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+
+        <!-- SUCCESS -->
+        <div th:if="${param.success}"
+             class="alert alert-success alert-dismissible fade show mt-3"
+             role="alert">
+            <strong>Bokningen lyckades!</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+
+        <!-- WAITLIST SUCCESS -->
+        <div th:if="${param.waitlist}"
+             class="alert alert-warning alert-dismissible fade show mt-3"
+             role="alert">
+            <strong>Du har lagts i väntelistan.</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+
+
+        <!-- HEADER INFO -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+
+                <h2 class="card-title mb-3" th:text="${equipment.name}"></h2>
+
+                <p class="mb-1">
+                    <strong>Typ:</strong>
+                    <span th:text="${equipment.type}"></span>
+                </p>
+
+                <p class="mb-1">
+                    <strong>Status:</strong>
+                    <span th:text="${equipment.available ? 'Ledigt' : 'Ej ledigt'}"
+                          th:classappend="${equipment.available} ? 'text-success' : 'text-danger'">
+                    </span>
+                </p>
+
+                <span class="badge bg-primary" th:if="${equipment.requiredCertificate != null}">
+                    Certifikat krävs:
+                    <span th:text="${equipment.requiredCertificate.name}"></span>
+                </span>
+
+            </div>
+        </div>
+
+
+        <!-- BOOKING FORM -->
+        <sec:authorize access="hasRole('USER')">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    Boka detta verktyg
+                </div>
+                <div class="card-body">
+
+                    <form th:action="@{/bookings/create}" method="post" class="row g-3">
+
+                        <input type="hidden" name="equipmentId" th:value="${equipment.id}"/>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Starttid</label>
+                            <input type="datetime-local" name="start" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Sluttid</label>
+                            <input type="datetime-local" name="end" class="form-control" required>
+                        </div>
+
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-success w-100">
+                                🛠 Boka verktyg
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </sec:authorize>
+
+
+        <!-- ⭐ WAITLIST SECTION (ALLA KAN SE) -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-warning">
+                Väntelista
+            </div>
+
+            <div class="card-body">
+
+                <div th:if="${waitlist == null or #lists.isEmpty(waitlist)}">
+                    <p class="text-muted fst-italic">Ingen i kö just nu.</p>
+                </div>
+
+                <!-- ⭐ ALWAYS SHOW WAITING LIST -->
+                <!-- ★ ADDED: position i kön -->
+                <ul class="list-group mb-3" th:each="item, iter : ${waitlist}">
+                    <li class="list-group-item">
+
+                        <!-- ★ VISA PLATS I KÖN -->
+                        <span class="badge bg-dark me-2">Plats #<span th:text="${iter.index + 1}"></span></span>
+
+                        <strong th:text="${item.user.username}"></strong>
+                        <br>
+                        <small>
+                            <span th:text="${item.requestedStart}"></span>
+                            —
+                            <span th:text="${item.requestedEnd}"></span>
+                        </small>
+                    </li>
+                </ul>
+
+                <!-- Endast inloggade kan ansöka om att gå med i kön -->
+                <sec:authorize access="hasRole('USER')">
+                    <form th:action="@{/waitlist/add}" method="post"
+                          th:if="${!equipment.available}" class="row g-3">
+
+                        <input type="hidden" name="equipmentId" th:value="${equipment.id}"/>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Start</label>
+                            <input type="datetime-local" name="requestedStart" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">End</label>
+                            <input type="datetime-local" name="requestedEnd" class="form-control" required>
+                        </div>
+
+                        <div class="col-12">
+                            <button class="btn btn-warning w-100">
+                                ➕ Gå med i kö
+                            </button>
+                        </div>
+
+                    </form>
+                </sec:authorize>
+
+            </div>
+        </div>
+
+        <a href="/equipment" class="btn btn-link mt-3">← Tillbaka till listan</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

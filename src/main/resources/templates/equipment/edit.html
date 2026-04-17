@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+
+<head>
+    <title layout:fragment="title">Redigera utrustning</title>
+</head>
+
+<body>
+
+<div layout:fragment="content">
+
+    <div class="container">
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+
+                <h2 class="fw-bold mb-4">✏️ Redigera utrustning</h2>
+
+                <div class="card border-secondary mb-4">
+                    <div class="card-header bg-secondary text-white fw-semibold">
+                        Tillgänglighet
+                    </div>
+
+                    <div class="card-body">
+
+                        <p class="mb-3">
+                            Aktuell status:
+                            <span th:classappend="${equipment.available} ? 'text-success fw-bold' : 'text-danger fw-bold'"
+                                  th:text="${equipment.available ? 'Tillgänglig' : 'Otillgänglig'}"></span>
+                        </p>
+
+                        <form th:action="@{'/equipment/' + ${equipment.id} + '/availability'}"
+                              method="post">
+
+                            <button type="submit"
+                                    class="btn btn-outline-secondary w-100 py-2"
+                                    th:text="${equipment.available ? 'Markera som otillgänglig' : 'Markera som tillgänglig'}">
+                            </button>
+                        </form>
+
+                        <p class="text-muted small mt-2 mb-0">
+                            Används för att manuellt styra om utrustningen går att boka.
+                        </p>
+
+                    </div>
+                </div>
+
+
+                <div class="card border-primary">
+                    <div class="card-header bg-primary text-white fw-semibold">
+                        Information om utrustning
+                    </div>
+
+                    <div class="card-body">
+
+                        <form th:action="@{'/equipment/' + ${equipment.id} + '/edit'}"
+                              th:object="${equipment}"
+                              method="post"
+                              class="row g-3">
+
+                            <!-- Name -->
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Namn</label>
+                                <input type="text" th:field="*{name}" class="form-control" required>
+                            </div>
+
+                            <!-- Type -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Typ</label>
+                                <input type="text" th:field="*{type}" class="form-control" required>
+                            </div>
+
+                            <!-- Certificate selection -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Kräver certifikat?</label>
+                                <select th:field="*{requiredCertificate}" class="form-select">
+
+                                    <!-- NONE -->
+                                    <option value="">-- Inget certifikat --</option>
+
+                                    <!-- CERT LIST -->
+                                    <option th:each="cert : ${certificates}"
+                                            th:value="${cert.id}"
+                                            th:text="${cert.name}"
+                                            th:selected="${equipment.requiredCertificate != null
+                                              and equipment.requiredCertificate.id == cert.id}">
+                                    </option>
+
+                                </select>
+                            </div>
+
+                            <!-- Submit -->
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary w-100 py-2">
+                                    💾 Spara ändringar
+                                </button>
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+
+                <div class="mt-3">
+                    <a class="btn btn-link" href="/equipment">← Tillbaka till listan</a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

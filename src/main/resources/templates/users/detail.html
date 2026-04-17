@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>User Details</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body class="container mt-4">
+
+<h2>User Details</h2>
+
+<a class="btn btn-secondary mb-3" th:href="@{/users}">Back</a>
+
+<ul class="list-group">
+    <li class="list-group-item"><strong>ID:</strong> <span th:text="${user.id}"></span></li>
+    <li class="list-group-item"><strong>Username:</strong> <span th:text="${user.username}"></span></li>
+    <li class="list-group-item"><strong>Email:</strong> <span th:text="${user.email}"></span></li>
+    <li class="list-group-item"><strong>Enabled:</strong>
+        <span th:text="${user.enabled} ? 'Yes' : 'No'"></span>
+    </li>
+</ul>
+
+<a class="btn btn-warning mt-3" th:href="@{'/users/' + ${user.id} + '/edit'}">Edit</a>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add to Waitlist</title>
+</head>
+<body>
+
+<h1>Add to Waitlist</h1>
+
+<form th:action="@{'/waitlist/add'}" method="post">
+
+    <input type="hidden" name="equipmentId" th:value="${equipmentId}"/>
+
+    <label>Start Time:</label>
+    <input type="datetime-local" name="requestedStart" required>
+
+    <br>
+
+    <label>End Time:</label>
+    <input type="datetime-local" name="requestedEnd" required>
+
+    <br><br>
+
+    <button type="submit">Add to Waitlist</button>
+</form>
+
+<a th:href="@{'/equipment/' + ${equipmentId}}">Cancel</a>
+
+</body>
+</html>

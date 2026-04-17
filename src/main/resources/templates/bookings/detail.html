@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Waitlist Entry</title>
+</head>
+<body>
+
+<h1>Waitlist Entry</h1>
+
+<p><strong>User:</strong> <span th:text="${waitlist.user.username}"></span></p>
+<p><strong>Equipment:</strong> <span th:text="${waitlist.equipment.name}"></span></p>
+<p><strong>Requested Start:</strong> <span th:text="${waitlist.requestedStart}"></span></p>
+<p><strong>Requested End:</strong> <span th:text="${waitlist.requestedEnd}"></span></p>
+<p><strong>Created At:</strong> <span th:text="${waitlist.createdAt}"></span></p>
+
+<form th:action="@{'/waitlist/' + ${waitlist.id} + '/delete'}" method="post">
+    <button type="submit">Remove from Waitlist</button>
+</form>
+
+<a th:href="@{'/waitlist/equipment/' + ${waitlist.equipment.id}}">Back to list</a>
+
+</body>
+</html>

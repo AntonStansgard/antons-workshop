@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="sv"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+
+<head>
+    <title layout:fragment="title">Tilldela certifikat</title>
+</head>
+
+<body>
+
+<div layout:fragment="content">
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h2 class="mb-0">🎓 Tilldela certifikat till användare</h2>
+                <p class="text-muted mb-0">
+                    Välj en användare och ett certifikat för att ge behörighet
+                </p>
+            </div>
+        </div>
+
+        <!-- FORM CARD -->
+        <div class="card shadow-sm">
+            <div class="card-body">
+
+                <form th:action="@{/admin/certificates/assign}" method="post" class="row g-3">
+
+                    <!-- USER -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Användare</label>
+                        <select name="userId" class="form-select" required>
+                            <option value="" disabled selected>Välj användare…</option>
+                            <option th:each="u : ${users}"
+                                    th:value="${u.id}"
+                                    th:text="${u.username}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <!-- CERTIFICATE -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Certifikat</label>
+                        <select name="certificateId" class="form-select" required>
+                            <option value="" disabled selected>Välj certifikat…</option>
+                            <option th:each="c : ${certificates}"
+                                    th:value="${c.id}"
+                                    th:text="${c.name}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <!-- ACTIONS -->
+                    <div class="col-12 mt-3 d-flex justify-content-between">
+                        <a href="/equipment" class="btn btn-outline-secondary">
+                            ← Avbryt
+                        </a>
+
+                        <button class="btn btn-success px-4">
+                            ✔ Tilldela certifikat
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+
+<head>
+    <title layout:fragment="title">Skapa certifikat</title>
+</head>
+
+<body>
+
+<div layout:fragment="content">
+
+    <div class="container">
+
+        <div class="card shadow-sm mt-4 mb-4">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">➕ Skapa nytt certifikat</h4>
+            </div>
+
+            <div class="card-body">
+
+                <form th:action="@{/certificates/create}" th:object="${certificate}" method="post" class="row g-3">
+
+                    <!-- Name -->
+                    <div class="col-12">
+                        <label class="form-label fw-bold">Certifikatnamn</label>
+                        <input type="text" th:field="*{name}" class="form-control" placeholder="Ex. Motorsåg A, Truckkort B" required>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="col-12">
+                        <label class="form-label fw-bold">Beskrivning</label>
+                        <textarea th:field="*{description}" rows="3"
+                                  class="form-control"
+                                  placeholder="Kort beskrivning av vad certifikatet innebär..."></textarea>
+                    </div>
+
+                    <!-- Submit -->
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-success w-100">
+                            ✔ Spara certifikat
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+        <a href="/equipment" class="btn btn-link">← Tillbaka</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

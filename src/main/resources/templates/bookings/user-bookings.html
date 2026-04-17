@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mina Bokningar</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        .empty-box {
+            padding: 60px;
+            text-align: center;
+            color: #6c757d;
+        }
+        .empty-box svg {
+            width: 70px;
+            height: 70px;
+            margin-bottom: 15px;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="/equipment">Antons Workshop</a>
+
+        <div class="ms-auto">
+            <a href="/equipment" class="btn btn-outline-light btn-sm">Equipment</a>
+        </div>
+    </div>
+</nav>
+
+
+<div class="container">
+
+    <!-- Page Header -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h2 class="mb-0">📘 Mina bokningar</h2>
+        </div>
+    </div>
+
+
+    <!-- NO BOOKINGS YET -->
+    <div th:if="${#lists.isEmpty(bookings)}" class="card shadow-sm">
+        <div class="empty-box">
+
+            <!-- SVG Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                 stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M3 7.5l9-4.5 9 4.5M3 7.5v9l9 4.5m0-9v9m9-13.5v9l-9 4.5" />
+            </svg>
+
+            <h4>Du har inga bokningar än</h4>
+            <p>Gå till verktygs-sidan och boka ett verktyg för att komma igång.</p>
+
+            <a href="/equipment" class="btn btn-primary mt-3">→ Till Verktyg</a>
+        </div>
+    </div>
+
+
+    <!-- BOOKINGS TABLE -->
+    <div th:if="${!#lists.isEmpty(bookings)}" class="card shadow-sm">
+        <div class="card-body">
+
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                <tr>
+                    <th>Verktyg</th>
+                    <th>Starttid</th>
+                    <th>Sluttid</th>
+                    <th>Status</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="b : ${bookings}">
+
+                    <!-- Equipment -->
+                    <td>
+                        <strong th:text="${b.equipment.name}"></strong>
+                    </td>
+
+                    <!-- Start | End -->
+                    <td th:text="${#temporals.format(b.startTime, 'yyyy-MM-dd HH:mm')}"></td>
+                    <td th:text="${#temporals.format(b.endTime, 'yyyy-MM-dd HH:mm')}"></td>
+
+                    <!-- Status Badge -->
+                    <td>
+                        <span class="badge px-3 py-2"
+                              th:classappend="${b.status.name() == 'ACTIVE' ? 'bg-success' :
+                                              (b.status.name() == 'CANCELLED' ? 'bg-danger' :
+                                              (b.status.name() == 'COMPLETED' ? 'bg-secondary' :
+                                                                              'bg-dark'))}"
+                              th:text="${b.status}">
+                        </span>
+                    </td>
+
+                    <!-- Actions -->
+                    <td class="text-center">
+
+                        <div th:if="${b.status == T(se.gritacademy.antonsworkshop.model.Booking.Status).ACTIVE}"
+                             class="d-flex justify-content-center gap-2">
+
+                            <!-- Return -->
+                            <form th:action="@{'/bookings/' + ${b.id} + '/complete'}"
+                                  method="post">
+                                <button class="btn btn-sm btn-outline-primary">
+                                    ✔ Lämna tillbaka
+                                </button>
+                            </form>
+
+
+                        </div>
+
+                    </td>
+
+                </tr>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+    <div class="mt-3 text-center">
+        <a href="/equipment" class="btn btn-link">← Tillbaka till verktygslistan</a>
+    </div>
+
+</div>
+
+</body>
+</html>

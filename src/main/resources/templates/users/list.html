@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Users</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body class="container mt-4">
+
+<h2>User List</h2>
+<a class="btn btn-primary mb-3" th:href="@{/users/register}">Create New User</a>
+
+<table class="table table-bordered">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Enabled</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="user : ${users}">
+        <td th:text="${user.id}"></td>
+        <td th:text="${user.username}"></td>
+        <td th:text="${user.email}"></td>
+        <td>
+            <span th:text="${user.enabled} ? 'Yes' : 'No'"></span>
+        </td>
+        <td>
+            <a th:href="@{'/users/' + ${user.id}}" class="btn btn-info btn-sm">View</a>
+            <a th:href="@{'/users/' + ${user.id} + '/edit'}" class="btn btn-warning btn-sm">Edit</a>
+
+            <form th:action="@{'/users/' + ${user.id} + '/delete'}"
+                  method="post" class="d-inline">
+                <button class="btn btn-danger btn-sm">Delete</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

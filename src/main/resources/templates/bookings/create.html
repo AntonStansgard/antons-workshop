@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create Booking</title>
+</head>
+<body>
+
+<h1>Create Booking</h1>
+
+<!-- Error message if booking failed -->
+<div th:if="${error}">
+    <p style="color:red;" th:text="${error}"></p>
+</div>
+
+<!-- If user was added to waitlist -->
+<div th:if="${waitlisted}">
+    <p style="color:orange;">You have been added to the waitlist.</p>
+</div>
+
+<hr/>
+
+<!-- Back to equipment -->
+<a th:href="@{'/equipment/' + ${equipment.id}}">← Back to equipment</a>
+
+</body>
+</html>
