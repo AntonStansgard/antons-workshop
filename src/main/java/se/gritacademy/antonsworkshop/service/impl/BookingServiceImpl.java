@@ -41,11 +41,11 @@ public class BookingServiceImpl implements BookingService {
         // Blockerar bokning i dåtid
 
         if (!start.isAfter(now)) {
-            throw new RuntimeException("Start time must be in the future");
+            throw new RuntimeException("Start tiden måste vara i framtiden");
         }
 
         if (!end.isAfter(now)) {
-            throw new RuntimeException("End time must be in the future");
+            throw new RuntimeException("Sluttiden måste vara i framtiden");
         }
 
         if (start.isAfter(end) || start.equals(end)) {

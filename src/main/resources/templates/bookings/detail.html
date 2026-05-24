@@ -14,10 +14,10 @@
 <p><strong>Created At:</strong> <span th:text="${waitlist.createdAt}"></span></p>
 
 <form th:action="@{'/waitlist/' + ${waitlist.id} + '/delete'}" method="post">
-    <button type="submit">Remove from Waitlist</button>
+    <button type="submit">Ta bort från väntelistan</button>
 </form>
 
-<a th:href="@{'/waitlist/equipment/' + ${waitlist.equipment.id}}">Back to list</a>
+<a th:href="@{'/waitlist/equipment/' + ${waitlist.equipment.id}}">Tillbaka till listan</a>
 
 </body>
 </html>

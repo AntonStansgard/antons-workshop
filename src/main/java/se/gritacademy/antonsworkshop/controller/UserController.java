@@ -95,6 +95,11 @@ public class UserController {
         }
 
         userService.updateUser(id, user);
+
+        if (loggedIn.getId().equals(id)) {
+            return "redirect:/logout";
+        }
+
         return "redirect:/equipment";
     }
 

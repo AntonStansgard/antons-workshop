@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Add to Waitlist</title>
+    <title>Lägg till i väntelistan</title>
 </head>
 <body>
 
-<h1>Add to Waitlist</h1>
+<h1>Lägg till i väntelistan</h1>
 
 <form th:action="@{'/waitlist/add'}" method="post">
 
     <input type="hidden" name="equipmentId" th:value="${equipmentId}"/>
 
-    <label>Start Time:</label>
+    <label>Start Tid:</label>
     <input type="datetime-local" name="requestedStart" required>
 
     <br>
@@ -21,10 +21,10 @@
 
     <br><br>
 
-    <button type="submit">Add to Waitlist</button>
+    <button type="submit">Lägg till i väntelistan</button>
 </form>
 
-<a th:href="@{'/equipment/' + ${equipmentId}}">Cancel</a>
+<a th:href="@{'/equipment/' + ${equipmentId}}">Avbryt</a>
 
 </body>
 </html>

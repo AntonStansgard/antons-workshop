@@ -14,13 +14,13 @@
 
 <!-- If user was added to waitlist -->
 <div th:if="${waitlisted}">
-    <p style="color:orange;">You have been added to the waitlist.</p>
+    <p style="color:orange;">Du har blivit tillagd i väntelistan.</p>
 </div>
 
 <hr/>
 
 <!-- Back to equipment -->
-<a th:href="@{'/equipment/' + ${equipment.id}}">← Back to equipment</a>
+<a th:href="@{'/equipment/' + ${equipment.id}}">← Tillbaka till verktygen</a>
 
 </body>
 </html>
